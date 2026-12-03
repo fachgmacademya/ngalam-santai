@@ -1,0 +1,35 @@
+---
+import { site, waLink } from '../config/site';
+import Icon from './Icon.astro';
+---
+
+<!-- Sticky: position sticky + top 0 di .site-header (global.css).
+     Jangan pakai overflow-x:hidden di ancestor — sudah diganti clip,
+     supaya navbar tetap nempel saat scroll di mobile & desktop. -->
+<header id="siteHeader" class="site-header text-white border-bottom border-secondary">
+  <nav class="navbar navbar-expand-lg navbar-dark container py-2 py-lg-3" aria-label="Navigasi utama">
+    <a class="navbar-brand d-flex align-items-center gap-2 fw-bold fs-4" href="/" style="font-family:'Crimson Pro',serif">
+      <Icon name="explore" class="text-amber" />
+      Ngalam Santai
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+      aria-controls="mainNav" aria-expanded="false" aria-label="Buka menu navigasi">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-3">
+        <li class="nav-item"><a class={`nav-link ${Astro.url.pathname === '/' ? 'active' : ''}`} href="/">Beranda</a></li>
+        <li class="nav-item"><a class={`nav-link ${Astro.url.pathname.startsWith('/tentang') ? 'active' : ''}`} href="/tentang">Tentang Kami</a></li>
+        <li class="nav-item"><a class={`nav-link ${Astro.url.pathname.startsWith('/paket') ? 'active' : ''}`} href="/paket">Paket</a></li>
+        <li class="nav-item"><a class={`nav-link ${Astro.url.pathname.startsWith('/galeri') ? 'active' : ''}`} href="/galeri">Galeri</a></li>
+        <li class="nav-item"><a class={`nav-link ${Astro.url.pathname.startsWith('/blog') ? 'active' : ''}`} href="/blog">Blog</a></li>
+        <li class="nav-item"><a class={`nav-link ${Astro.url.pathname.startsWith('/kontak') ? 'active' : ''}`} href="/kontak">Kontak</a></li>
+      </ul>
+      <a href={waLink(site.waDefaultText)} target="_blank" rel="noopener"
+        class="btn btn-amber d-none d-sm-inline-flex align-items-center gap-2">
+        <Icon name="chat" />
+        Konsultasi WhatsApp
+      </a>
+    </div>
+  </nav>
+</header>

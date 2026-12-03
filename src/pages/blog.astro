@@ -1,0 +1,44 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import { site } from '../config/site';
+
+const posts = [
+  { img: 'https://images.menufans.com/foods/019b4bdf171777e5a6a94e0bceda724b/featured/large/bakso-featured.jpg', alt: 'Semangkuk Bakso Malang hangat', tag: '5 Menit Baca • Kuliner Malang', title: '7 Warung Bakso & Pos Ketan Legendaris Setelah Turun dari Bromo', desc: 'Udara dingin pegunungan paling pas ditutup dengan kuah kaldu hangat. Ini daftar tempat makan favorit warga lokal yang buka sejak pagi.' },
+  { img: 'https://images.pexels.com/photos/28386069/pexels-photo-28386069.jpeg?auto=compress&cs=tinysrgb&w=1200', alt: 'Sunrise di Gunung Bromo', tag: 'Panduan Musim • 4 Menit Baca', title: 'Bulan Terbaik Melihat Milky Way & Sunrise Bromo Tanpa Kabut Tebal', desc: 'Kenali jendela cuaca cerah antara April hingga Oktober serta perlengkapan jaket yang wajib dibawa.' },
+  { img: 'https://labirutour.com/wp-content/uploads/2018/04/Balekambang-1_4.jpg', alt: 'Pantai Balekambang Malang Selatan', tag: 'Rute & Transportasi • 3 Menit Baca', title: 'Itinerary 3 Hari 2 Malam: Dari Stasiun Malang Kota ke Pantai Selatan', desc: 'Pembagian waktu realistis agar tidak habis di jalan dan tetap punya waktu santai di penginapan.' },
+  { img: 'https://www.wanderluststorytellers.com/wp-content/uploads/2024/07/Pelangi-Indonesia.jpg', alt: 'Kampung Warna-Warni Jodipan', tag: 'Spot Foto • 3 Menit Baca', title: '5 Spot Foto Paling Instagramable di Malang, dari Jodipan sampai Kayutangan', desc: 'Dari kampung warna-warni sampai kawasan heritage — ini rute foto seharian yang tidak bikin lelah.' },
+];
+---
+
+<Layout title={`Blog — ${site.name}`} description="Tips sebelum berangkat ke Malang: kuliner Bakso Malang, musim terbaik ke Bromo, itinerary 3 hari, dan spot foto paling Instagramable.">
+  <Navbar />
+  <main>
+    <section class="page-hero text-white py-5">
+      <div class="container py-4">
+        <p class="eyebrow mb-2" style="color:#f0c48f">Blog & Catatan Lokal</p>
+        <h1 class="display-5 fw-bold">Tips Sebelum Berangkat ke Malang</h1>
+        <p class="lead text-soft mb-0" style="max-width: 640px">Ditulis dari pengalaman memandu tamu setiap hari — bukan dari brosur.</p>
+      </div>
+    </section>
+    <section class="py-5 bg-white">
+      <div class="container">
+        <div class="row g-4 align-items-stretch">
+          {posts.map((post) => (
+            <div class="col-12 col-md-6 col-lg-6">
+              <article class="card blog-card h-100 overflow-hidden shadow-sm">
+                <img src={post.img} alt={post.alt} class="img-fluid w-100" style="height:256px;object-fit:cover" loading="lazy" width="1200" height="600" />
+                <div class="card-body">
+                  <span class="small fw-bold text-warning-emphasis">{post.tag}</span>
+                  <h2 class="h4 fw-bold mt-2">{post.title}</h2>
+                  <p class="text-secondary mb-0">{post.desc}</p>
+                </div>
+              </article>
+            </div>
+          ))}
+        </div>
+        <p class="text-secondary text-center mt-4 mb-0">Artikel lengkapnya sedang disiapkan. Sementara itu, tanya langsung ke admin lewat WhatsApp untuk rekomendasi sesuai tanggal keberangkatan Anda.</p>
+      </div>
+    </section>
+  </main>
+</Layout>

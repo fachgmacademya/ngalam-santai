@@ -1,0 +1,87 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Icon from '../components/Icon.astro';
+import { site, waLink } from '../config/site';
+---
+
+<Layout title={`Kontak — ${site.name}`} description="Hubungi Ngalam Santai: kantor di Jl. Ijen Besar No. 42 Malang, buka setiap hari 07.00–21.00 WIB. Konsultasi paket wisata gratis via WhatsApp.">
+  <Navbar />
+  <main>
+    <section class="page-hero text-white py-5">
+      <div class="container py-4">
+        <p class="eyebrow mb-2" style="color:#f0c48f">Kontak</p>
+        <h1 class="display-5 fw-bold">Mari Rencanakan Liburan Anda</h1>
+        <p class="lead text-soft mb-0" style="max-width: 640px">Ceritakan tanggal dan destinasi incaran Anda — estimasi biaya dan susunan rute kami buatkan dalam 15 menit.</p>
+      </div>
+    </section>
+
+    <section class="py-5 bg-white">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-12 col-lg-5 d-flex flex-column gap-3">
+            <div class="card border shadow-sm"><div class="card-body p-4 d-flex gap-3">
+              <span class="icon-badge"><Icon name="pin" /></span>
+              <div><h2 class="h5 fw-bold mb-1">Kantor Malang</h2><p class="text-secondary mb-0">{site.address}</p></div>
+            </div></div>
+            <div class="card border shadow-sm"><div class="card-body p-4 d-flex gap-3">
+              <span class="icon-badge"><Icon name="clock" /></span>
+              <div><h2 class="h5 fw-bold mb-1">Jam Operasional</h2><p class="text-secondary mb-0">{site.hours}</p></div>
+            </div></div>
+            <div class="card border shadow-sm"><div class="card-body p-4 d-flex gap-3">
+              <span class="icon-badge"><Icon name="chat" /></span>
+              <div><h2 class="h5 fw-bold mb-1">WhatsApp Admin</h2><p class="text-secondary mb-2">Fast respon setiap hari 07.00–21.00 WIB.</p>
+              <a href={waLink(site.waDefaultText)} target="_blank" rel="noopener" class="btn btn-amber d-inline-flex align-items-center gap-2"><Icon name="chat" /> Chat WhatsApp</a></div>
+            </div></div>
+            <iframe title="Peta kantor Ngalam Santai, Jl. Ijen Besar Malang" src="https://maps.google.com/maps?q=Jl.%20Ijen%20Besar%20Malang&output=embed" class="rounded-4 border w-100" style="height:260px;border:0" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+
+          <div class="col-12 col-lg-7">
+            <div class="card border shadow-sm"><div class="card-body p-4">
+              <h2 class="h4 fw-bold text-navy">Form Konsultasi Cepat</h2>
+              <p class="text-secondary">Isi form ini — pesan Anda akan dibuka sebagai chat WhatsApp ke admin. Tanpa database, tanpa akun.</p>
+              <form id="kontakForm" class="d-flex flex-column gap-3">
+                <div>
+                  <label for="kNama" class="form-label fw-bold">Nama Lengkap</label>
+                  <input id="kNama" type="text" required placeholder="Contoh: Raka Pratama" class="form-control" />
+                </div>
+                <div class="row g-3">
+                  <div class="col-12 col-sm-6">
+                    <label for="kPaket" class="form-label fw-bold">Paket yang Diminati</label>
+                    <select id="kPaket" class="form-select">
+                      <option>Sunrise Bromo &amp; Tumpak Sewu</option>
+                      <option>Jelajah Pantai Selatan Malang</option>
+                      <option>Santai Alam Kota Batu &amp; Kota</option>
+                      <option>Rute Custom / Rombongan</option>
+                      <option>Belum tahu — minta rekomendasi</option>
+                    </select>
+                  </div>
+                  <div class="col-12 col-sm-6">
+                    <label for="kTanggal" class="form-label fw-bold">Rencana Tanggal</label>
+                    <input id="kTanggal" type="date" class="form-control" />
+                  </div>
+                </div>
+                <div>
+                  <label for="kPesan" class="form-label fw-bold">Pesan (opsional)</label>
+                  <textarea id="kPesan" rows="3" class="form-control" placeholder="Contoh: kami 4 orang, datang naik kereta pagi, mau yang santai."></textarea>
+                </div>
+                <button type="submit" class="btn btn-navy btn-lg">Kirim via WhatsApp</button>
+              </form>
+            </div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script is:inline define:vars={{ waNumber: site.waNumber }}>
+    document.getElementById('kontakForm')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nama = document.getElementById('kNama')?.value || '';
+      const paket = document.getElementById('kPaket')?.value || '';
+      const tanggal = document.getElementById('kTanggal')?.value || '';
+      const pesan = document.getElementById('kPesan')?.value || '';
+      const text = `Halo Ngalam Santai, saya ${nama}. Saya tertarik paket: ${paket}. Rencana tanggal: ${tanggal || '-'}. ${pesan}`;
+      window.open(`https://wa.me/${waNumber}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+    });
+  </script>
+</Layout>

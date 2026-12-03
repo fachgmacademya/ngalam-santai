@@ -1,0 +1,56 @@
+---
+import { site, waLink } from '../config/site';
+import Icon from './Icon.astro';
+---
+
+<footer class="bg-navy-dark text-white pt-5">
+  <div class="container">
+    <!-- 4 kolom: Brand | Navigasi | Paket Populer | Kantor Malang -->
+    <div class="row g-4 pb-4">
+      <div class="col-12 col-sm-6 col-lg-3">
+        <p class="d-flex align-items-center gap-2 fs-4 fw-bold mb-2" style="font-family:'Crimson Pro',serif">
+          <Icon name="explore" class="text-amber" /> Ngalam Santai
+        </p>
+        <p class="text-soft small mb-3">Agen tour &amp; travel wisata Malang Raya. Melayani Open Trip, Private Trip, dan sewa Jeep Bromo resmi.</p>
+        <p class="small mb-0">
+          <span class="badge rounded-pill text-bg-warning text-dark">★ 4.9/5</span>
+          <span class="text-soft ms-2">dari ratusan tamu</span>
+        </p>
+      </div>
+      <div class="col-6 col-sm-6 col-lg-3">
+        <p class="fw-bold text-amber">Navigasi</p>
+        <nav class="d-flex flex-column gap-2" aria-label="Navigasi footer">
+          <a class="text-soft text-decoration-none" href="/">Beranda</a>
+          <a class="text-soft text-decoration-none" href="/tentang">Tentang Kami</a>
+          <a class="text-soft text-decoration-none" href="/paket">Paket</a>
+          <a class="text-soft text-decoration-none" href="/galeri">Galeri</a>
+          <a class="text-soft text-decoration-none" href="/blog">Blog</a>
+          <a class="text-soft text-decoration-none" href="/kontak">Kontak</a>
+        </nav>
+      </div>
+      <div class="col-6 col-sm-6 col-lg-3">
+        <p class="fw-bold text-amber">Paket Populer</p>
+        <nav class="d-flex flex-column gap-2" aria-label="Paket populer footer">
+          <a class="text-soft text-decoration-none" href="/paket">Sunrise Bromo &amp; Tumpak Sewu</a>
+          <a class="text-soft text-decoration-none" href="/paket">Jelajah Pantai Selatan Malang</a>
+          <a class="text-soft text-decoration-none" href="/paket">Santai Alam Kota Batu &amp; Kota</a>
+          <a class="text-soft text-decoration-none" href="/kontak">Rute Custom / Rombongan</a>
+        </nav>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-3">
+        <p class="fw-bold text-amber">Kantor Malang</p>
+        <p class="text-soft small d-flex gap-2">
+          <Icon name="pin" />
+          <span>{site.address}</span>
+        </p>
+        <p class="text-soft small mb-3">{site.hours}</p>
+        <a href={waLink(site.waDefaultText)} target="_blank" rel="noopener" class="btn btn-amber btn-sm d-inline-flex align-items-center gap-2">
+          <Icon name="chat" /> Chat WhatsApp
+        </a>
+      </div>
+    </div>
+    <div class="border-top border-secondary py-3">
+      <p class="small text-soft text-center mb-0">© 2026 Ngalam Santai Travel. Hak cipta dilindungi.</p>
+    </div>
+  </div>
+</footer>

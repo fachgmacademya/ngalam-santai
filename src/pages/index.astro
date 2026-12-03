@@ -1,0 +1,392 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Icon from '../components/Icon.astro';
+import { site, waLink } from '../config/site';
+
+const packages = [
+  {
+    category: 'bromo',
+    badge: 'Paling Laris',
+    duration: '2H1M • Open / Private',
+    title: 'Sunrise Bromo & Tumpak Sewu',
+    desc: 'Kombinasi fajar Penanjakan, Kawah Bromo, Pasir Berbisik, dan kemegahan tirai air terjun Tumpak Sewu dalam satu rute mulus.',
+    price: 'Rp 685.000',
+    img: 'https://d2vbr83hnyiux1.cloudfront.net/image/975050285728/image_fau9h3cu4h1un27noa62fbg56o/-FWEBP-Ro:5,w:1200,h:630,n:default',
+    alt: 'Air Terjun Tumpak Sewu dan rute Bromo',
+  },
+  {
+    category: 'pantai',
+    badge: null,
+    duration: '1 Hari • Private Trip',
+    title: 'Jelajah Pantai Selatan Malang',
+    desc: 'Menikmati senja di Pura Ismoyo Pantai Balekambang, teluk tenang Tiga Warna, dan batu karang ikonik Pantai Batu Bengkung.',
+    price: 'Rp 420.000',
+    img: 'https://labirutour.com/wp-content/uploads/2018/04/Balekambang-1_4.jpg',
+    alt: 'Pantai Balekambang Malang Selatan dengan pura di atas karang',
+  },
+  {
+    category: 'batu',
+    badge: null,
+    duration: '3H2M • Keluarga & Grup',
+    title: 'Santai Alam Kota Batu & Kota',
+    desc: 'Wisata petik apel, hutan pinus Coban Talun, paralayang Gunung Banyak, hingga jalan sore di kawasan Kayutangan Heritage.',
+    price: 'Rp 1.250.000',
+    img: 'https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?q=80&w=1200&auto=format&fit=crop',
+    alt: 'Perbukitan hijau dan hutan pinus di Kota Batu Malang',
+  },
+];
+---
+
+<Layout>
+  <Navbar />
+
+  <main id="beranda">
+    <!-- 1. HERO -->
+    <section class="hero text-white py-5 py-lg-5" aria-label="Perkenalan Ngalam Santai">
+      <img
+        class="hero-img"
+        src="https://images.pexels.com/photos/28386069/pexels-photo-28386069.jpeg?auto=compress&cs=tinysrgb&w=1600"
+        alt="Matahari terbit di kaldera Gunung Bromo Malang dengan kabut pagi"
+        width="1600" height="900" fetchpriority="high"
+      />
+      <div class="hero-overlay" aria-hidden="true"></div>
+      <div class="container py-4 py-lg-5">
+        <div class="row align-items-center g-4">
+          <div class="col-12 col-lg-7">
+            <p class="d-inline-flex align-items-center gap-2 badge rounded-pill text-bg-dark border px-3 py-2 fw-normal">
+              <span class="rounded-circle bg-warning d-inline-block" style="width:8px;height:8px"></span>
+              Operator Wisata Lokal Malang Raya
+            </p>
+            <h1 class="display-5 display-lg-4 fw-bold lh-sm mt-3">Jelajahi Pesona Malang dengan Langkah Santai</h1>
+            <p class="lead text-soft mt-3">
+              Dari dinginnya fajar di Penanjakan Bromo hingga debur ombak Pantai Selatan. Kami siapkan armada,
+              pemandu lokal, dan rute terbaik agar liburan Anda bebas repot.
+            </p>
+            <div class="d-flex flex-wrap gap-3 mt-4">
+              <a href="#paket" class="btn btn-amber btn-lg d-inline-flex align-items-center gap-2">
+                Pesan Paket Wisata <Icon name="arrow-right" />
+              </a>
+              <a href={waLink(site.waDefaultText)} target="_blank" rel="noopener"
+                class="btn btn-outline-light btn-lg d-inline-flex align-items-center gap-2">
+                <Icon name="chat" /> Tanya via WhatsApp
+              </a>
+            </div>
+          </div>
+          <div class="col-12 col-lg-5">
+            <div class="card bg-navy text-white border-secondary">
+              <div class="card-body p-4">
+                <div class="d-flex justify-content-between border-bottom border-secondary pb-3 mb-3">
+                  <span class="fw-bold">Keberangkatan Terdekat</span>
+                  <span class="text-amber fw-bold">Setiap Hari</span>
+                </div>
+                <div class="row text-center g-3">
+                  <div class="col-4"><p class="fs-2 fw-bold mb-0">4.9</p><p class="small text-soft mb-0">Rating Tamu</p></div>
+                  <div class="col-4"><p class="fs-2 fw-bold mb-0">28+</p><p class="small text-soft mb-0">Destinasi Alam</p></div>
+                  <div class="col-4"><p class="fs-2 fw-bold mb-0">100%</p><p class="small text-soft mb-0">Pasti Jalan</p></div>
+                </div>
+                <p class="small text-soft mt-3 mb-0">
+                  Penjemputan fleksibel dari Stasiun Kota Baru, Bandara Abdulrachman Saleh, atau hotel area Malang &amp; Batu.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. TENTANG KAMI -->
+    <section id="tentang-kami" class="py-5 bg-white">
+      <div class="container py-lg-3">
+        <div class="row g-4 align-items-start">
+          <div class="col-12 col-lg-5">
+            <p class="eyebrow mb-2">Tentang Kami</p>
+            <h2 class="fw-bold text-navy">Teman Perjalanan Lokal yang Paham Ritme Malang</h2>
+            <p class="text-secondary">Lahir dari kecintaan kami pada udara sejuk Malang Raya, Ngalam Santai hadir agar Anda bisa menikmati liburan tanpa terburu-buru mengejar jadwal kaku.</p>
+            <p class="text-secondary">Tim driver dan pemandu kami adalah warga lokal yang menguasai jalur alternatif anti-macet menuju Bromo, kawasan pantai selatan, hingga spot kuliner tersembunyi di tengah kota.</p>
+          </div>
+          <div class="col-12 col-lg-7 d-flex flex-column gap-3">
+            {[
+              { icon: 'car', title: 'Armada Terawat & Driver Berpengalaman', desc: 'Jeep 4x4 resmi TNBTS untuk medan pasir Bromo serta mobil keluarga bersih untuk rute Batu dan pantai.' },
+              { icon: 'clock', title: 'Jadwal Fleksibel & Transparan', desc: 'Rute dapat disesuaikan dengan jam kedatangan kereta atau pesawat Anda, tanpa biaya tambahan tersembunyi.' },
+              { icon: 'check', title: 'Cocok untuk Solo, Pasangan, maupun Rombongan', desc: 'Tersedia pilihan Open Trip hemat biaya mulai 1 orang atau Private Trip eksklusif bersama keluarga.' },
+            ].map((item) => (
+              <div class="card feature-card bg-light border shadow-sm">
+                <div class="card-body d-flex gap-3 align-items-start p-4">
+                  <Icon name={item.icon as "car" | "clock" | "check"} class="text-navy icon-lg flex-shrink-0" />
+                  <div>
+                    <h3 class="h5 fw-bold mb-1">{item.title}</h3>
+                    <p class="text-secondary mb-0">{item.desc}</p>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- FASILITAS -->
+    <section id="fasilitas" class="py-5 bg-white">
+      <div class="container py-lg-3">
+        <p class="eyebrow mb-2">Fasilitas Termasuk</p>
+        <h2 class="fw-bold text-navy mb-2">Semua Sudah Disiapkan, Anda Tinggal Berangkat</h2>
+        <p class="text-secondary mb-4" style="max-width: 640px">Setiap paket sudah termasuk fasilitas di bawah ini — tanpa biaya tambahan tersembunyi.</p>
+        <div class="row g-4">
+          {[
+            { icon: 'car', title: 'Jeep 4x4 Resmi TNBTS', desc: 'Jeep Bromo resmi dan terawat untuk medan lautan pasir, lengkap dengan driver berpengalaman.' },
+            { icon: 'users', title: 'Mobil Keluarga Bersih', desc: 'Armada MPV bersih dan nyaman untuk rute Batu, pantai, dan city tour bersama keluarga.' },
+            { icon: 'pin', title: 'Pemandu Lokal', desc: 'Pemandu warga lokal yang hafal spot foto terbaik dan jalur alternatif anti-macet.' },
+            { icon: 'clock', title: 'Penjemputan Fleksibel', desc: 'Dijemput dari stasiun, bandara, atau hotel di Malang & Batu, menyesuaikan jam kedatangan Anda.' },
+            { icon: 'camera', title: 'Dokumentasi Foto', desc: 'Driver dan pemandu siap membantu mengabadikan momen di setiap spot — gratis.' },
+            { icon: 'shield', title: 'Tiket & Retribusi Diurus', desc: 'Tiket masuk destinasi dan retribusi kawasan sudah kami urus sesuai paket yang dipilih.' },
+          ].map((item) => (
+            <div class="col-12 col-sm-6 col-lg-4">
+              <div class="card facility-card h-100 border shadow-sm"><div class="card-body p-4">
+                <span class="icon-badge mb-3"><Icon name={item.icon as "car" | "users" | "pin" | "clock" | "camera" | "shield"} /></span>
+                <h3 class="h5 fw-bold">{item.title}</h3>
+                <p class="text-secondary mb-0">{item.desc}</p>
+              </div></div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- KEUNGGULAN -->
+    <section id="keunggulan" class="py-5 bg-light border-top border-bottom">
+      <div class="container py-lg-3">
+        <div class="row g-4 align-items-center">
+          <div class="col-12 col-lg-5">
+            <p class="eyebrow mb-2">Kenapa Ngalam Santai</p>
+            <h2 class="fw-bold text-navy">Liburan Santai, Bukan Sekadar Pindah Tempat</h2>
+            <p class="text-secondary">Kami merancang setiap rute supaya Anda punya waktu menikmati, bukan cuma mengejar jadwal. Ini yang membuat tamu kembali lagi bersama keluarga dan teman-temannya.</p>
+            <a href="/tentang" class="btn btn-navy mt-2">Kenali Kami Lebih Dekat <Icon name="arrow-right" /></a>
+          </div>
+          <div class="col-12 col-lg-7">
+            <div class="row g-3">
+              {[
+                { icon: 'shield', title: 'Harga Transparan', desc: 'Harga yang tertera adalah harga final paket — tanpa biaya tambahan tersembunyi.' },
+                { icon: 'clock', title: 'Jadwal Fleksibel', desc: 'Rute menyesuaikan jam kereta atau pesawat Anda, bukan sebaliknya.' },
+                { icon: 'check', title: 'Pasti Jalan Setiap Hari', desc: 'Open Trip berangkat setiap hari, walau pesertanya baru 1 orang.' },
+                { icon: 'chat', title: 'Fast Respon via WhatsApp', desc: 'Admin membalas cepat setiap hari 07.00–21.00 WIB, termasuk saat Anda masih di perjalanan.' },
+              ].map((item) => (
+                <div class="col-12 col-sm-6">
+                  <div class="card advantage-card h-100 border shadow-sm"><div class="card-body p-4">
+                    <span class="icon-badge mb-3"><Icon name={item.icon as "shield" | "clock" | "check" | "chat"} /></span>
+                    <h3 class="h5 fw-bold">{item.title}</h3>
+                    <p class="text-secondary mb-0">{item.desc}</p>
+                  </div></div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PAKET -->
+    <section id="paket" class="py-5 bg-light border-top border-bottom">
+      <div class="container py-lg-3">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-4">
+          <div>
+            <p class="eyebrow mb-2">Paket Wisata Malang</p>
+            <h2 class="fw-bold text-navy mb-0">Pilihan Rute Favorit Siap Berangkat</h2>
+          </div>
+          <div class="d-flex flex-wrap gap-2" role="group" aria-label="Filter kategori paket">
+            <button type="button" class="filter-btn btn btn-navy rounded-pill active" data-filter="semua">Semua</button>
+            <button type="button" class="filter-btn btn btn-outline-secondary rounded-pill bg-white" data-filter="bromo">Bromo</button>
+            <button type="button" class="filter-btn btn btn-outline-secondary rounded-pill bg-white" data-filter="pantai">Pantai Selatan</button>
+            <button type="button" class="filter-btn btn btn-outline-secondary rounded-pill bg-white" data-filter="batu">Kota Batu</button>
+          </div>
+        </div>
+
+        <div class="row g-4 align-items-stretch">
+          {packages.map((pkg) => (
+            <div class="col-12 col-md-6 col-lg-4" data-card-wrap>
+              <article class="paket-card card h-100 overflow-hidden" data-category={pkg.category}>
+                <div class="position-relative">
+                  <img src={pkg.img} alt={pkg.alt} class="img-fluid w-100" loading="lazy" width="800" height="450" />
+                  {pkg.badge && <span class="badge text-bg-dark position-absolute top-0 start-0 m-3">{pkg.badge}</span>}
+                </div>
+                <div class="card-body d-flex flex-column gap-2">
+                  <span class="small fw-bold text-warning-emphasis">{pkg.duration}</span>
+                  <h3 class="h5 fw-bold mb-0">{pkg.title}</h3>
+                  <p class="text-secondary mb-0">{pkg.desc}</p>
+                </div>
+                <div class="card-footer bg-white d-flex justify-content-between align-items-center gap-2">
+                  <div>
+                    <span class="small text-secondary d-block">Mulai dari</span>
+                    <span class="fw-bold text-navy fs-5">{pkg.price}<span class="small text-secondary fw-normal">/pax</span></span>
+                  </div>
+                  <button type="button" class="btn btn-navy" data-bs-toggle="modal" data-bs-target="#bookingModal"
+                    data-package={`${pkg.title} (${pkg.price}/pax)`}>Pesan Paket</button>
+                </div>
+              </article>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. GALERI -->
+    <section id="galeri" class="py-5 bg-white">
+      <div class="container py-lg-3">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-4">
+          <div>
+            <p class="eyebrow mb-2">Galeri Perjalanan</p>
+            <h2 class="fw-bold text-navy mb-0">Momen Terbaik dari Sudut Malang Raya</h2>
+          </div>
+          <p class="text-secondary mb-0" style="max-width: 360px">Dokumentasi asli perjalanan tamu Ngalam Santai sepanjang musim kemarau dan penghijauan.</p>
+        </div>
+        <div class="row g-3">
+          <figure class="col-12 col-md-7 mb-0">
+            <div class="gallery-item position-relative rounded overflow-hidden h-100 shadow-sm">
+              <img class="gallery-img gallery-tall w-100 rounded" loading="lazy" width="1200" height="800"
+                src="https://cakrabirawatour.com/wp-content/uploads/2025/06/Pasir-berbisik-Bromo.webp"
+                alt="Jeep 4x4 di lautan pasir Gunung Bromo saat fajar biru" />
+              <figcaption class="position-absolute bottom-0 start-0 end-0 p-3 text-white fw-bold bg-dark bg-opacity-50">Lautan Pasir Bromo — 05:15 WIB</figcaption>
+            </div>
+          </figure>
+          <figure class="col-12 col-md-5 mb-0">
+            <div class="gallery-item position-relative rounded overflow-hidden h-100 shadow-sm">
+              <img class="gallery-img gallery-tall w-100 rounded" loading="lazy" width="900" height="800"
+                src="https://www.wanderluststorytellers.com/wp-content/uploads/2024/07/Pelangi-Indonesia.jpg"
+                alt="Kampung Warna-Warni Jodipan di tepi Sungai Brantas Malang" />
+              <figcaption class="position-absolute bottom-0 start-0 end-0 p-3 text-white fw-bold bg-dark bg-opacity-50">Kampung Warna-Warni Jodipan</figcaption>
+            </div>
+          </figure>
+          <figure class="col-12 col-md-5 mb-0">
+            <div class="gallery-item position-relative rounded overflow-hidden h-100 shadow-sm">
+              <img class="gallery-img w-100 rounded" loading="lazy" width="900" height="600"
+                src="https://labirutour.com/wp-content/uploads/2018/04/Balekambang-1_4.jpg"
+                alt="Senja di Pantai Balekambang Malang Selatan" />
+              <figcaption class="position-absolute bottom-0 start-0 end-0 p-3 text-white fw-bold bg-dark bg-opacity-50">Pantai Balekambang, Bantur</figcaption>
+            </div>
+          </figure>
+          <figure class="col-12 col-md-7 mb-0">
+            <div class="gallery-item position-relative rounded overflow-hidden h-100 shadow-sm">
+              <img class="gallery-img w-100 rounded" loading="lazy" width="1200" height="600"
+                src="https://d2vbr83hnyiux1.cloudfront.net/image/975050285728/image_fau9h3cu4h1un27noa62fbg56o/-FWEBP-Ro:5,w:1200,h:630,n:default"
+                alt="Pemandangan lembah Air Terjun Tumpak Sewu" />
+              <figcaption class="position-absolute bottom-0 start-0 end-0 p-3 text-white fw-bold bg-dark bg-opacity-50">Panorama Tumpak Sewu</figcaption>
+            </div>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- TESTIMONI -->
+    <section id="testimoni" class="py-5 bg-light border-top border-bottom">
+      <div class="container py-lg-3">
+        <p class="eyebrow mb-2">Kata Mereka</p>
+        <h2 class="fw-bold text-navy mb-4">Cerita Tamu yang Sudah Jalan Bareng Kami</h2>
+        <div class="row g-4">
+          {[
+            { initials: 'RP', name: 'Raka Pratama', from: 'Jakarta • Sunrise Bromo & Tumpak Sewu', quote: 'Sunrise di Penanjakan benar-benar sepadan dengan bangun tengah malam. Driver-nya sabar, tidak terburu-buru, dan tahu spot foto yang sepi. Tumpak Sewu-nya megah banget.' },
+            { initials: 'SM', name: 'Sinta Maharani', from: 'Surabaya • Jelajah Pantai Selatan', quote: 'Rute pantainya santai, tidak dikejar-kejar. Senja di Balekambang cantik sekali, dan pemandunya cerita banyak soal sejarah puranya. Bakal repeat bareng keluarga.' },
+            { initials: 'BS', name: 'Budi Santoso & Keluarga', from: 'Malang • Santai Alam Kota Batu', quote: 'Bawa dua anak kecil tetap nyaman. Jadwalnya fleksibel, mobil bersih, dan anak-anak senang sekali petik apel. Admin fast respon dari awal tanya-tanya.' },
+          ].map((item) => (
+            <div class="col-12 col-md-4">
+              <figure class="card testi-card h-100 border shadow-sm mb-0"><div class="card-body p-4 d-flex flex-column gap-3">
+                <span class="stars" aria-label="Rating 5 dari 5">★★★★★</span>
+                <blockquote class="mb-0 text-secondary">“{item.quote}”</blockquote>
+                <figcaption class="d-flex align-items-center gap-3 mt-auto">
+                  <span class="avatar-circle">{item.initials}</span>
+                  <span><span class="fw-bold d-block">{item.name}</span><span class="small text-secondary">{item.from}</span></span>
+                </figcaption>
+              </div></figure>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. BLOG -->
+    <section id="blog" class="py-5 bg-light border-top">
+      <div class="container py-lg-3">
+        <p class="eyebrow mb-2">Blog &amp; Catatan Lokal</p>
+        <h2 class="fw-bold text-navy mb-4">Tips Sebelum Berangkat ke Malang</h2>
+        <div class="row g-4 align-items-stretch">
+          <div class="col-12 col-lg-7">
+            <a href="#blog" class="card blog-card h-100 text-decoration-none text-dark overflow-hidden d-block shadow-sm">
+              <img src="https://images.menufans.com/foods/019b4bdf171777e5a6a94e0bceda724b/featured/large/bakso-featured.jpg"
+                class="img-fluid w-100" style="height:256px;object-fit:cover" loading="lazy" width="1200" height="600"
+                alt="Semangkuk Bakso Malang hangat dengan pangsit goreng" />
+              <div class="card-body">
+                <span class="small fw-bold text-warning-emphasis">5 Menit Baca • Kuliner Malang</span>
+                <h3 class="h4 fw-bold mt-2">7 Warung Bakso &amp; Pos Ketan Legendaris Setelah Turun dari Bromo</h3>
+                <p class="text-secondary mb-0">Udara dingin pegunungan paling pas ditutup dengan kuah kaldu hangat. Ini daftar tempat makan favorit warga lokal yang buka sejak pagi.</p>
+              </div>
+            </a>
+          </div>
+          <div class="col-12 col-lg-5 d-flex flex-column gap-3">
+            <article class="card blog-card flex-fill shadow-sm"><div class="card-body d-flex flex-column justify-content-between gap-3">
+              <div><span class="small fw-bold text-warning-emphasis">Panduan Musim • 4 Menit Baca</span>
+              <h3 class="h5 fw-bold mt-2">Bulan Terbaik Melihat Milky Way &amp; Sunrise Bromo Tanpa Kabut Tebal</h3>
+              <p class="text-secondary mb-0">Kenali jendela cuaca cerah antara April hingga Oktober serta perlengkapan jaket yang wajib dibawa.</p></div>
+              <span class="fw-bold text-navy">Baca ringkasan →</span>
+            </div></article>
+            <article class="card blog-card flex-fill shadow-sm"><div class="card-body d-flex flex-column justify-content-between gap-3">
+              <div><span class="small fw-bold text-warning-emphasis">Rute &amp; Transportasi • 3 Menit Baca</span>
+              <h3 class="h5 fw-bold mt-2">Itinerary 3 Hari 2 Malam: Dari Stasiun Malang Kota ke Pantai Selatan</h3>
+              <p class="text-secondary mb-0">Pembagian waktu realistis agar tidak habis di jalan dan tetap punya waktu santai di penginapan.</p></div>
+              <span class="fw-bold text-navy">Baca ringkasan →</span>
+            </div></article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- FAQ -->
+    <section id="faq" class="py-5 bg-white">
+      <div class="container py-lg-3" style="max-width: 860px">
+        <p class="eyebrow mb-2">Pertanyaan Umum</p>
+        <h2 class="fw-bold text-navy mb-4">Masih Ragu? Ini Jawabannya</h2>
+        <div class="accordion" id="faqAccordion">
+          {[
+            { q: 'Apakah trip pasti jalan walau pesertanya baru 1 orang?', a: 'Ya. Open Trip kami berangkat setiap hari dan pasti jalan, walau pesertanya baru 1 orang. Untuk Private Trip, Anda berangkat kapan saja bersama rombongan sendiri.' },
+            { q: 'Bagaimana cara booking dan pembayarannya?', a: 'Isi form di tombol "Pesan Paket" atau chat WhatsApp admin, sebutkan paket, tanggal, dan jumlah peserta. Booking dikunci dengan DP, pelunasan paling lambat H-1 sebelum keberangkatan.' },
+            { q: 'Jam berapa penjemputan untuk paket Bromo?', a: 'Penjemputan Bromo umumnya pukul 00.00–01.00 WIB dari hotel/stasiun/bandara di Malang & Batu, supaya sampai Penanjakan sebelum fajar. Jam pastinya dikonfirmasi admin H-1.' },
+            { q: 'Apa saja yang perlu saya bawa?', a: 'Jaket tebal (suhu Bromo bisa di bawah 10°C), sepatu yang nyaman untuk jalan, topi dan sunscreen untuk pantai, serta obat pribadi bila ada. Selebihnya — air minum, dokumentasi, dan tiket — sudah kami siapkan.' },
+            { q: 'Apakah bisa rute custom atau rombongan kantor/sekolah?', a: 'Sangat bisa. Ceritakan jumlah peserta, tanggal, dan destinasi incaran Anda lewat WhatsApp — tim kami buatkan estimasi biaya dan susunan rute dalam 15 menit.' },
+            { q: 'Bagaimana jika cuaca buruk atau Bromo ditutup?', a: 'Keselamatan diutamakan. Jika destinasi ditutup atau cuaca tidak memungkinkan, kami tawarkan penjadwalan ulang atau pengembalian dana sesuai ketentuan yang disepakati saat booking.' },
+          ].map((item, i) => (
+            <div class="accordion-item">
+              <h3 class="accordion-header">
+                <button class={`accordion-button ${i === 0 ? '' : 'collapsed'}`} type="button" data-bs-toggle="collapse" data-bs-target={`#faq${i}`} aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`faq${i}`}>
+                  {item.q}
+                </button>
+              </h3>
+              <div id={`faq${i}`} class={`accordion-collapse collapse ${i === 0 ? 'show' : ''}`} data-bs-parent="#faqAccordion">
+                <div class="accordion-body text-secondary">{item.a}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA WhatsApp -->
+    <section class="cta-band text-white py-5">
+      <div class="container">
+        <div class="row align-items-center g-4">
+          <div class="col-12 col-md-8">
+            <h2 class="fw-bold">Punya Tanggal Sendiri atau Rombongan Kantor?</h2>
+            <p class="lead text-soft mb-0">Ceritakan jumlah peserta dan destinasi incaran Anda. Tim kami buatkan estimasi biaya dan susunan rute dalam 15 menit.</p>
+          </div>
+          <div class="col-12 col-md-4 text-md-end">
+            <button type="button" class="btn btn-amber btn-lg d-inline-flex align-items-center gap-2"
+              data-bs-toggle="modal" data-bs-target="#bookingModal" data-package="Susun Rute Custom via WhatsApp">
+              <Icon name="chat" /> Konsultasi Gratis via WhatsApp
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+</Layout>

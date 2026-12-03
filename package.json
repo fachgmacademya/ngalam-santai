@@ -1,0 +1,1 @@
+{"dependencies":{"astro":"^4.16.0","bootstrap":"^5.3.3"},"description":"Landing page statis Ngalam Santai — Agen Tour & Travel Wisata Malang. Astro + Bootstrap, tanpa database, cepat & SEO-friendly.","name":"ngalam-santai","scripts":{"astro":"astro","build":"astro build","dev":"astro dev","preview":"astro preview"},"type":"module","version":"1.0.0"}

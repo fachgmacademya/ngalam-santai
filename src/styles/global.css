@@ -1,0 +1,202 @@
+/* Ngalam Santai — Astro + Bootstrap
+   Kunci anti-goyang & anti-tabrakan:
+   - overflow-x: clip (BUKAN hidden) supaya navbar sticky tetap jalan
+     saat scroll. overflow hidden di ancestor mematikan position:sticky.
+   - semua img max-width 100% & height auto
+   - tidak ada lebar fixed > 100vw, semua section pakai .container
+*/
+:root {
+  --navy: #0f2a4a;
+  --navy-dark: #00152f;
+  --amber: #d3a172;
+  --amber-hover: #c08d5e;
+  --ink: #1a1c1e;
+  --muted: #3f4650;
+}
+
+html { scroll-behavior: smooth; overflow-x: clip; width: 100%; }
+body {
+  overflow-x: clip;
+  width: 100%;
+  font-family: "Lato", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: #faf9fc;
+}
+img, video, iframe { max-width: 100%; height: auto; }
+h1, h2, h3, .font-display { font-family: "Crimson Pro", Georgia, serif; }
+section, header, footer { max-width: 100%; }
+.card, .btn, p, h1, h2, h3 { overflow-wrap: break-word; word-wrap: break-word; }
+
+.bg-navy { background-color: var(--navy) !important; }
+.bg-navy-dark { background-color: var(--navy-dark) !important; }
+.text-navy { color: var(--navy) !important; }
+.text-amber { color: var(--amber) !important; }
+.eyebrow {
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  font-size: .78rem;
+  font-weight: 700;
+  color: #8a5a28;
+}
+.eyebrow::after {
+  content: "";
+  display: block;
+  width: 44px; height: 3px;
+  background: var(--amber);
+  border-radius: 999px;
+  margin-top: 8px;
+}
+.btn-amber {
+  background-color: var(--amber) !important;
+  border-color: var(--amber) !important;
+  color: var(--navy-dark) !important;
+  font-weight: 700;
+  box-shadow: 0 6px 18px rgba(211,161,114,.45);
+}
+.btn-amber:hover, .btn-amber:focus { background-color: #e8b98a !important; border-color: #e8b98a !important; color: var(--navy-dark) !important; }
+.btn-navy { background-color: var(--navy) !important; border-color: var(--navy) !important; color: #fff !important; font-weight: 700; }
+.btn-navy:hover, .btn-navy:focus { background-color: var(--navy-dark) !important; border-color: var(--navy-dark) !important; color: #fff !important; }
+/* Tombol outline di atas gambar gelap: teks harus putih solid, bukan redup */
+.btn-outline-light { color: #fff !important; border-color: rgba(255,255,255,.85) !important; background: rgba(0,21,47,.45) !important; font-weight: 700; }
+.btn-outline-light:hover, .btn-outline-light:focus { background: #fff !important; color: var(--navy-dark) !important; border-color: #fff !important; }
+
+/* Ikon SVG inline + teks terang di atas latar gelap (pengganti text-white-50 yang terlalu redup) */
+.icon { width: 1.25em; height: 1.25em; flex-shrink: 0; vertical-align: -0.2em; }
+.icon-lg { width: 2rem; height: 2rem; }
+.text-soft { color: #dbe7ff !important; }
+.text-soft-dim { color: #c9d6ee !important; }
+/* Semua teks sekunder di latar terang dibuat lebih gelap agar terbaca */
+.text-secondary { color: #3f4650 !important; }
+.text-muted { color: #3f4650 !important; }
+
+/* ===== Navbar — sticky, ikut saat scroll (mobile & desktop) ===== */
+.site-header {
+  position: -webkit-sticky;
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+  background: var(--navy-dark);
+  transition: box-shadow .25s ease;
+}
+.site-header.scrolled { box-shadow: 0 8px 24px rgba(0,0,0,.35); }
+.site-header .navbar-nav .nav-link { color: #fff !important; opacity: 1 !important; font-weight: 700; }
+.site-header .navbar-nav .nav-link:hover, .site-header .navbar-nav .nav-link:focus { color: #f0c48f !important; }
+.site-header .navbar-nav .nav-link.active { color: #f0c48f !important; }
+.site-header .navbar-brand { color: #fff !important; }
+.site-header .navbar-toggler { border-color: rgba(255,255,255,.6) !important; }
+/* Ikon hamburger HARUS putih di navbar navy gelap.
+   Jangan pakai filter: invert(1) — Bootstrap navbar-dark sudah memberi
+   ikon bergaris putih, dan invert justru membaliknya jadi hitam. */
+.site-header .navbar-toggler-icon {
+  filter: none;
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(255, 255, 255, 0.95)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") !important;
+}
+/* Navbar tidak boleh menabrak tepi kiri-kanan layar, terutama di mobile:
+   beri jarak ekstra di dalam navbar (di atas padding .container). */
+.site-header .navbar { padding-left: 1rem; padding-right: 1rem; }
+@media (min-width: 992px) {
+  .site-header .navbar { padding-left: .75rem; padding-right: .75rem; }
+}
+.site-header .navbar-brand { min-width: 0; }
+.site-header .navbar-toggler { flex-shrink: 0; }
+
+/* Hero */
+.hero { background: var(--navy-dark); position: relative; overflow: hidden; min-height: 560px; }
+.hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .55; }
+.hero-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgba(0,21,47,.97) 0%, rgba(0,21,47,.82) 55%, rgba(0,21,47,.30) 100%);
+}
+.hero .container { position: relative; z-index: 1; }
+.hero h1 { color: #fff !important; }
+.hero .lead { color: #e6efff !important; }
+.hero .badge { color: #fff !important; }
+
+/* Kartu & galeri — tampilan lebih hidup */
+.paket-card { transition: transform .25s ease, box-shadow .25s ease; border-radius: 16px !important; }
+.paket-card:hover { transform: translateY(-6px); box-shadow: 0 18px 36px rgba(15,42,74,.18); }
+.paket-card img { height: 208px; width: 100%; object-fit: cover; }
+.gallery-img { height: 100%; min-height: 260px; object-fit: cover; transition: transform .5s ease; }
+.gallery-item { overflow: hidden; border-radius: 16px; }
+.gallery-item:hover .gallery-img { transform: scale(1.05); }
+.gallery-item figcaption { border-radius: 0 0 16px 16px; }
+@media (min-width: 768px) { .gallery-tall { min-height: 384px; } }
+.feature-card { border-radius: 16px; transition: transform .2s ease, box-shadow .2s ease; }
+.feature-card:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(15,42,74,.12); }
+.blog-card { border-radius: 16px; overflow: hidden; transition: transform .25s ease, box-shadow .25s ease; }
+.blog-card:hover { transform: translateY(-4px); box-shadow: 0 16px 32px rgba(15,42,74,.15); }
+
+/* CTA gradient */
+.cta-band { background: linear-gradient(120deg, var(--navy-dark) 0%, var(--navy) 60%, #1b4a7a 100%); }
+
+/* Filter paket */
+.filter-btn.active { background-color: var(--navy) !important; color: #fff !important; border-color: var(--navy) !important; }
+
+/* ===== Floating buttons — kanan bawah =====
+   WhatsApp paling bawah, Back-to-top tepat di ATAS-nya. */
+.floating-btn {
+  position: fixed;
+  right: 20px;
+  z-index: 1050;
+  width: 56px; height: 56px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 8px 24px rgba(0,0,0,.28);
+  text-decoration: none;
+  border: 0;
+}
+.floating-wa { bottom: 20px; background: #25d366; color: #fff; }
+.floating-wa:hover, .floating-wa:focus { background: #1eb856; color: #fff; }
+.floating-wa svg { width: 30px; height: 30px; display: block; }
+.floating-top {
+  bottom: 88px;
+  background: var(--navy);
+  color: #fff;
+  font-size: 24px;
+  opacity: 0; visibility: hidden;
+  transform: translateY(8px);
+  transition: opacity .25s ease, transform .25s ease, visibility .25s;
+}
+.floating-top.show { opacity: 1; visibility: visible; transform: translateY(0); }
+.floating-top:hover, .floating-top:focus { background: var(--navy-dark); color: #fff; }
+@media (max-width: 576px) {
+  .floating-btn { right: 16px; width: 52px; height: 52px; }
+  .floating-wa { bottom: 16px; }
+  .floating-top { bottom: 80px; }
+  .hero { min-height: 0; }
+  footer { padding-bottom: 84px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
+
+/* Footer — link harus terbaca di navy gelap */
+footer a { color: #dbe7ff !important; }
+footer a:hover, footer a:focus { color: #fff !important; }
+footer .text-white-50 { color: #dbe7ff !important; }
+
+/* Section baru: fasilitas, keunggulan, testimoni, FAQ */
+.facility-card, .advantage-card, .testi-card { border-radius: 16px; transition: transform .2s ease, box-shadow .2s ease; }
+.facility-card:hover, .advantage-card:hover, .testi-card:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(15,42,74,.13); }
+.icon-badge {
+  width: 52px; height: 52px; border-radius: 14px;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: #eef3fa; color: var(--navy); flex-shrink: 0;
+}
+.icon-badge svg { width: 26px; height: 26px; }
+.stars { color: #e8a33d; letter-spacing: 2px; font-size: 1.05rem; }
+.avatar-circle {
+  width: 52px; height: 52px; border-radius: 50%;
+  background: var(--navy); color: #fff; font-weight: 700;
+  display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.avatar-circle.amber { background: var(--amber); color: var(--navy-dark); }
+.accordion-button:not(.collapsed) { background: #eef3fa; color: var(--navy); font-weight: 700; }
+.accordion-button:focus { box-shadow: 0 0 0 .25rem rgba(211,161,114,.35); border-color: var(--amber); }
+.page-hero { background: linear-gradient(120deg, var(--navy-dark) 0%, var(--navy) 60%, #1b4a7a 100%); }
+.step-number {
+  width: 44px; height: 44px; border-radius: 50%; background: var(--amber);
+  color: var(--navy-dark); font-weight: 700; font-size: 1.15rem;
+  display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+}

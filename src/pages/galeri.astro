@@ -1,0 +1,45 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import { site } from '../config/site';
+
+const photos = [
+  { src: 'https://images.pexels.com/photos/28386069/pexels-photo-28386069.jpeg?auto=compress&cs=tinysrgb&w=1200', alt: 'Matahari terbit di kaldera Gunung Bromo', caption: 'Sunrise Bromo — Penanjakan', tall: true },
+  { src: 'https://cakrabirawatour.com/wp-content/uploads/2025/06/Pasir-berbisik-Bromo.webp', alt: 'Jeep di lautan pasir Gunung Bromo', caption: 'Lautan Pasir Bromo — 05:15 WIB', tall: false },
+  { src: 'https://d2vbr83hnyiux1.cloudfront.net/image/975050285728/image_fau9h3cu4h1un27noa62fbg56o/-FWEBP-Ro:5,w:1200,h:630,n:default', alt: 'Air Terjun Tumpak Sewu', caption: 'Panorama Tumpak Sewu', tall: false },
+  { src: 'https://labirutour.com/wp-content/uploads/2018/04/Balekambang-1_4.jpg', alt: 'Pantai Balekambang dengan pura di atas karang', caption: 'Pantai Balekambang, Bantur', tall: true },
+  { src: 'https://www.wanderluststorytellers.com/wp-content/uploads/2024/07/Pelangi-Indonesia.jpg', alt: 'Kampung Warna-Warni Jodipan Malang', caption: 'Kampung Warna-Warni Jodipan', tall: false },
+  { src: 'https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?q=80&w=1200&auto=format&fit=crop', alt: 'Kebun apel di Kota Batu', caption: 'Petik Apel, Kota Batu', tall: false },
+  { src: 'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?q=80&w=1200&auto=format&fit=crop', alt: 'Hutan pinus di kawasan Batu Malang', caption: 'Hutan Pinus Coban Talun', tall: false },
+  { src: 'https://images.menufans.com/foods/019b4bdf171777e5a6a94e0bceda724b/featured/large/bakso-featured.jpg', alt: 'Semangkuk Bakso Malang', caption: 'Bakso Malang Setelah Turun dari Bromo', tall: false },
+];
+---
+
+<Layout title={`Galeri — ${site.name}`} description="Momen terbaik dari sudut Malang Raya: sunrise Bromo, Tumpak Sewu, Pantai Balekambang, Kampung Jodipan, kebun apel Batu, dan kuliner Bakso Malang.">
+  <Navbar />
+  <main>
+    <section class="page-hero text-white py-5">
+      <div class="container py-4">
+        <p class="eyebrow mb-2" style="color:#f0c48f">Galeri Perjalanan</p>
+        <h1 class="display-5 fw-bold">Momen Terbaik dari Sudut Malang Raya</h1>
+        <p class="lead text-soft mb-0" style="max-width: 640px">Dokumentasi asli perjalanan tamu Ngalam Santai — dari fajar di Bromo sampai senja di pantai selatan.</p>
+      </div>
+    </section>
+    <section class="py-5 bg-white">
+      <div class="container">
+        <div class="row g-3">
+          {photos.map((photo) => (
+            <figure class="col-12 col-sm-6 col-lg-4 mb-0">
+              <div class="gallery-item position-relative rounded overflow-hidden h-100 shadow-sm">
+                <img src={photo.src} alt={photo.alt} class="gallery-img w-100 rounded" loading="lazy" width="1200" height="800" />
+                <figcaption class="position-absolute bottom-0 start-0 end-0 p-3 text-white fw-bold bg-dark bg-opacity-50">{photo.caption}</figcaption>
+              </div>
+            </figure>
+          ))}
+        </div>
+        <p class="text-secondary text-center mt-4 mb-0">Foto-foto di atas adalah dokumentasi perjalanan. Punya foto perjalanan bersama kami? Kirim lewat WhatsApp — foto terbaik bisa tampil di galeri ini.</p>
+        <div class="text-center mt-3"><a href="/paket" class="btn btn-navy btn-lg">Ikut Trip Berikutnya</a></div>
+      </div>
+    </section>
+  </main>
+</Layout>

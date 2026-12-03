@@ -1,0 +1,27 @@
+NGALAM SANTAI — FOLDER SIAP PAKAI
+================================
+
+Halaman: Beranda (/), Tentang (/tentang), Paket (/paket),
+Galeri (/galeri), Blog (/blog), Kontak (/kontak).
+
+CARA 1 — LANGSUNG PAKAI (tanpa build):
+Upload isi folder dist/ ke Netlify / Vercel / Cloudflare Pages /
+hosting statis kamu. Selesai, website langsung online.
+
+CARA 2 — EDIT DULU, BARU BUILD:
+1. Install Node.js 18+, lalu di dalam folder ini jalankan:
+   npm install
+2. Edit website di src/ (harga, teks, foto, tim, testimoni).
+   Nomor WhatsApp: ganti di src/config/site.ts
+   Domain: ganti di astro.config.mjs
+3. Jalankan:
+   npm run dev      (lihat di http://localhost:4321)
+   npm run build    (hasil baru muncul di dist/)
+
+PENTING (Windows): jangan ekstrak ZIP menimpa folder ini saat
+npm run dev sedang jalan — hentikan dulu servernya (Ctrl+C),
+baru ekstrak, lalu jalankan lagi. Kalau muncul error EBUSY
+(file terkunci), biasanya karena antivirus/OneDrive sedang
+memindai file — lihat bagian troubleshooting di README.md.
+
+TIDAK ADA DATABASE. TIDAK PERLU SERVER.

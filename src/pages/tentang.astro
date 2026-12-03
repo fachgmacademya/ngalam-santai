@@ -1,0 +1,118 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Icon from '../components/Icon.astro';
+import { site, waLink } from '../config/site';
+
+// Tim di bawah ini contoh isi awal — ganti nama, peran, dan foto
+// dengan tim asli di file ini (lihat README.md).
+const team = [
+  { initials: 'AW', name: 'Andi Wijaya', role: 'Founder & Tour Leader', desc: 'Warga Malang asli. Lebih dari 8 tahun memandu trip Bromo, pantai selatan, dan Batu — hafal jalur alternatif anti-macet.' },
+  { initials: 'SD', name: 'Sari Dewi', role: 'Customer Service & Admin', desc: 'Yang membalas chat Anda setiap hari 07.00–21.00 WIB. Mengurus booking, DP, dan perubahan jadwal sampai beres.' },
+  { initials: 'BH', name: 'Budi Hartono', role: 'Driver & Guide Bromo', desc: 'Driver Jeep 4x4 resmi TNBTS. Paling hafal jam terbaik mengejar sunrise dan spot foto yang sepi.' },
+  { initials: 'MP', name: 'Maya Putri', role: 'Guide Pantai & Kota Batu', desc: 'Pemandu rute pantai dan Batu. Suka berbagi cerita kuliner dan sejarah di setiap pemberhentian.' },
+];
+const layanan = [
+  { icon: 'users', title: 'Open Trip', desc: 'Berangkat setiap hari, mulai 1 orang. Cocok untuk solo traveler dan pasangan yang mau hemat tapi tetap nyaman.' },
+  { icon: 'shield', title: 'Private Trip', desc: 'Rombongan sendiri, jadwal sendiri. Cocok untuk keluarga, sahabat, dan komunitas.' },
+  { icon: 'car', title: 'Sewa Jeep Bromo', desc: 'Jeep 4x4 resmi TNBTS beserta driver, untuk Anda yang sudah punya rute sendiri.' },
+  { icon: 'pin', title: 'Rute Custom', desc: 'Rombongan kantor, sekolah, atau gathering? Kami susunkan rute, estimasi biaya, dan penginapan.' },
+];
+---
+
+<Layout title={`Tentang Kami — ${site.name}`} description="Kenali Ngalam Santai lebih dekat: cerita kami, layanan Open Trip, Private Trip, sewa Jeep Bromo, dan tim lokal Malang Raya di balik setiap perjalanan.">
+  <Navbar />
+  <main>
+    <section class="page-hero text-white py-5">
+      <div class="container py-4">
+        <p class="eyebrow mb-2" style="color:#f0c48f">Tentang Kami</p>
+        <h1 class="display-5 fw-bold">Bukan Sekadar Agen Tour — Kami Teman Perjalanan Anda di Malang</h1>
+        <p class="lead text-soft mb-0" style="max-width: 680px">Ngalam Santai lahir dari kecintaan pada udara sejuk Malang Raya — dan dari rasa kesal melihat liburan yang habis di jalan karena jadwal yang terlalu padat.</p>
+      </div>
+    </section>
+
+    <section class="py-5 bg-white">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-12 col-lg-7">
+            <h2 class="fw-bold text-navy">Cerita Kami</h2>
+            <p class="text-secondary">Ngalam Santai berawal dari perjalanan-perjalanan kecil: mengantar teman melihat sunrise Bromo, menunjukkan jalan pintas ke pantai selatan, dan berbagi warung bakso favorit setelah turun dari gunung. Dari situlah kami belajar satu hal — liburan yang berkesan bukan yang paling banyak destinasinya, tapi yang paling dinikmati ritmenya.</p>
+            <p class="text-secondary">Karena itu setiap rute kami susun dengan jeda. Ada waktu untuk duduk menikmati kabut di Penanjakan, untuk berlama-lama di tepi pantai, dan untuk jalan sore di Kayutangan tanpa dikejar jam. Driver dan pemandu kami warga lokal yang menguasai jalur alternatif, spot foto yang sepi, dan warung makan yang tidak ada di peta wisata.</p>
+            <p class="text-secondary">Hari ini kami melayani solo traveler, pasangan, keluarga, sampai rombongan kantor dan sekolah — dengan prinsip yang sama sejak awal: harga transparan, jadwal fleksibel, dan trip yang pasti jalan.</p>
+          </div>
+          <div class="col-12 col-lg-5">
+            <img src="https://cakrabirawatour.com/wp-content/uploads/2025/06/Pasir-berbisik-Bromo.webp" alt="Jeep di lautan pasir Gunung Bromo saat fajar" class="img-fluid rounded-4 shadow w-100" loading="lazy" width="1200" height="800" />
+            <div class="row g-3 mt-3 text-center">
+              <div class="col-4"><div class="card border shadow-sm py-3"><span class="fs-3 fw-bold text-navy">4.9</span><span class="small text-secondary">Rating Tamu</span></div></div>
+              <div class="col-4"><div class="card border shadow-sm py-3"><span class="fs-3 fw-bold text-navy">28+</span><span class="small text-secondary">Destinasi</span></div></div>
+              <div class="col-4"><div class="card border shadow-sm py-3"><span class="fs-3 fw-bold text-navy">100%</span><span class="small text-secondary">Pasti Jalan</span></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-5 bg-light border-top border-bottom">
+      <div class="container">
+        <p class="eyebrow mb-2">Layanan Kami</p>
+        <h2 class="fw-bold text-navy mb-4">Pilih Cara Jalan yang Paling Cocok untuk Anda</h2>
+        <div class="row g-4">
+          {layanan.map((item) => (
+            <div class="col-12 col-sm-6 col-lg-3">
+              <div class="card facility-card h-100 border shadow-sm"><div class="card-body p-4">
+                <span class="icon-badge mb-3"><Icon name={item.icon as "users" | "shield" | "car" | "pin"} /></span>
+                <h3 class="h5 fw-bold">{item.title}</h3>
+                <p class="text-secondary mb-0">{item.desc}</p>
+              </div></div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="py-5 bg-white">
+      <div class="container">
+        <p class="eyebrow mb-2">Tim Kami</p>
+        <h2 class="fw-bold text-navy mb-2">Orang-Orang di Balik Setiap Perjalanan</h2>
+        <p class="text-secondary mb-4" style="max-width: 640px">Tim kecil, semuanya warga lokal Malang Raya. Kalau Anda chat WhatsApp, kemungkinan besar yang membalas adalah salah satu dari mereka.</p>
+        <div class="row g-4">
+          {team.map((person, i) => (
+            <div class="col-12 col-sm-6 col-lg-3">
+              <div class="card testi-card h-100 border shadow-sm text-center"><div class="card-body p-4">
+                <span class={`avatar-circle ${i % 2 === 1 ? 'amber' : ''}`} style="width:72px;height:72px;font-size:1.4rem">{person.initials}</span>
+                <h3 class="h5 fw-bold mt-3 mb-1">{person.name}</h3>
+                <p class="small fw-bold text-warning-emphasis mb-2">{person.role}</p>
+                <p class="text-secondary small mb-0">{person.desc}</p>
+              </div></div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="py-5 bg-light border-top">
+      <div class="container">
+        <p class="eyebrow mb-2">Cara Booking</p>
+        <h2 class="fw-bold text-navy mb-4">Empat Langkah, Lalu Tinggal Berangkat</h2>
+        <div class="row g-4">
+          {[
+            { n: '1', title: 'Chat Admin', desc: 'Sebutkan paket, tanggal, dan jumlah peserta lewat WhatsApp.' },
+            { n: '2', title: 'Kunci dengan DP', desc: 'Booking dikunci setelah DP masuk. Detail penjemputan dikonfirmasi H-1.' },
+            { n: '3', title: 'Dijemput & Jalan', desc: 'Driver menjemput di stasiun, bandara, atau hotel Anda, tepat waktu.' },
+            { n: '4', title: 'Nikmati & Pulang', desc: 'Fokus menikmati perjalanan. Dokumentasi dan cerita pulang bersama Anda.' },
+          ].map((step) => (
+            <div class="col-12 col-sm-6 col-lg-3">
+              <div class="d-flex gap-3"><span class="step-number">{step.n}</span>
+                <div><h3 class="h5 fw-bold mb-1">{step.title}</h3><p class="text-secondary mb-0">{step.desc}</p></div>
+              </div>
+            </div>
+          ))}
+        </div>
+        <div class="text-center mt-5">
+          <a href={waLink(site.waDefaultText)} target="_blank" rel="noopener" class="btn btn-amber btn-lg d-inline-flex align-items-center gap-2"><Icon name="chat" /> Kenalan Dulu via WhatsApp</a>
+          <a href="/paket" class="btn btn-navy btn-lg ms-2">Lihat Paket Wisata</a>
+        </div>
+      </div>
+    </section>
+  </main>
+</Layout>

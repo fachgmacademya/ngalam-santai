@@ -1,0 +1,41 @@
+---
+---
+
+<!-- Modal Bootstrap — ganti modal custom di HTML lama -->
+<div class="modal fade" id="bookingModal" tabindex="-1" aria-labelledby="modalTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div>
+          <p class="text-uppercase small text-muted mb-1 fw-bold">Konfirmasi Minat</p>
+          <h3 class="modal-title fs-5 text-navy" id="modalTitle">Pesan atau Konsultasi Paket</h3>
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup dialog"></button>
+      </div>
+      <div class="modal-body">
+        <p id="modalPackageName" class="fw-bold bg-light border rounded p-3">Sunrise Bromo &amp; Tumpak Sewu</p>
+        <form id="bookingForm" class="d-flex flex-column gap-3">
+          <div>
+            <label for="guestName" class="form-label fw-bold">Nama Lengkap</label>
+            <input id="guestName" type="text" required placeholder="Contoh: Raka Pratama" class="form-control" />
+          </div>
+          <div class="row g-3">
+            <div class="col-6">
+              <label for="guestDate" class="form-label fw-bold">Rencana Tanggal</label>
+              <input id="guestDate" type="date" required class="form-control" />
+            </div>
+            <div class="col-6">
+              <label for="guestPax" class="form-label fw-bold">Jumlah Peserta</label>
+              <input id="guestPax" type="number" min="1" value="2" required class="form-control" />
+            </div>
+          </div>
+          <div id="modalSuccess" class="alert alert-success d-none mb-0" role="alert">
+            Terima kasih! Pesan WhatsApp Anda siap dikirim ke admin Ngalam Santai.
+          </div>
+          <button type="submit" class="btn btn-navy w-100 py-3">Lanjut ke Admin WhatsApp</button>
+          <a id="waSubmitBtn" href="#" target="_blank" rel="noopener" class="d-none">Buka WhatsApp</a>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
